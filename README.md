@@ -150,9 +150,8 @@ java -cp out Main
 
 ---
 
-## Contributors
+## Authors 
 
-Source file headers credit the team members below:
 
 - **Eyad** — `InvertedIndex`, `Posting`, `Result`, `SearchEngine`, `SearchGUI`, `Theme`, `Main`
 - **Ahmed** — `Document`, `DocumentStore`, `Tokenizer`, `Main`
