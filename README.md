@@ -1,15 +1,21 @@
 <div align="center">
 
-```
+<table align="center">
+<tr>
+<td align="left">
+<pre>
    _____                      __    ______            _
   / ___/___  ____ ___________/ /_  / ____/___  ____ _(_)___  ___
   \__ \/ _ \/ __ `/ ___/ ___/ __ \/ __/ / __ \/ __ `/ / __ \/ _ \
  ___/ /  __/ /_/ / /  / /__/ / / / /___/ / / / /_/ / / / / /  __/
 /____/\___/\__,_/_/   \___/_/ /_/_____/_/ /_/\__, /_/_/ /_/\___/
                                             /____/
-```
+</pre>
+</td>
+</tr>
+</table>
 
-> **A retro terminal desktop search engine built from scratch in Java.**
+<p><strong>A retro terminal desktop search engine built from scratch in Java.</strong></p>
 
 <!-- readme-gen:start:badges -->
 ![Java](https://img.shields.io/badge/Java-Swing_GUI-0d1117?style=flat-square&labelColor=161b22&logo=openjdk&logoColor=f7e376)
