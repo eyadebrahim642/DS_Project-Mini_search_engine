@@ -153,7 +153,7 @@ java -cp out Main
 ## Authors 
 
 
-- **Eyad** — `InvertedIndex`, `Posting`, `Result`, `SearchEngine`, `SearchGUI`, `Theme`, `Main`
+- [@eyadebrahim642](https://github.com/eyadebrahim642) — `InvertedIndex`, `Posting`, `Result`, `SearchEngine`, `SearchGUI`, `Theme`, `Main`
 - **Ahmed** — `Document`, `DocumentStore`, `Tokenizer`, `Main`
 - [@mohamed13007](https://github.com/mohamed13007) — `QueryQueue`, `SearchHistory`, `Trie`, `TrieNode`, `Main` 
 
