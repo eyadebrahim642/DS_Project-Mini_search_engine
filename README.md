@@ -155,7 +155,7 @@ java -cp out Main
 
 - **Eyad** — `InvertedIndex`, `Posting`, `Result`, `SearchEngine`, `SearchGUI`, `Theme`, `Main`
 - **Ahmed** — `Document`, `DocumentStore`, `Tokenizer`, `Main`
-- **Mohamad** — `QueryQueue`, `SearchHistory`, `Trie`, `TrieNode`, `Main`
+- [@mohamed13007](https://github.com/mohamed13007) — `QueryQueue`, `SearchHistory`, `Trie`, `TrieNode`, `Main` 
 
 ---
 
