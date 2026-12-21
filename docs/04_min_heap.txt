@@ -1,0 +1,3 @@
+A priority queue implemented as a min-heap keeps the top five search results.
+Instead of sorting all matching data, the heap maintains only five candidates.
+If scores tie, the smaller document ID appears first in the ranked list.

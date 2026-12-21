@@ -1,0 +1,3 @@
+A trie is a prefix tree that powers fast autocomplete suggestions.
+Lookup depends only on the prefix length, not the total number of stored words.
+This helps users find words while typing in the search box.

@@ -1,0 +1,3 @@
+Information retrieval systems rank documents by term frequency and relevance data.
+A mini search engine combines indexing, ranking, history stacks, and data visualization.
+Good data design lets each component stay simple and easy to defend.

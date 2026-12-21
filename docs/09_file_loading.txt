@@ -1,0 +1,3 @@
+Document runners load text files once at startup and keep data in memory.
+Running queries in memory avoids repeated disk reads during search operations.
+Only search history is saved back to disk when the program exits.

@@ -1,0 +1,3 @@
+Queues process incoming search queries sequentially in FIFO order.
+The first query submitted is the first query dequeued and executed.
+Using ArrayDeque avoids shifting elements like a standard array list would.

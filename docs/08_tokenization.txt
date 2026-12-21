@@ -1,0 +1,3 @@
+Tokenizers split raw document text into clean lowercase words.
+Punctuation is removed so words match consistently regardless of formatting.
+Data cleaning ensures reliable indexing across every document in the collection.

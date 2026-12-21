@@ -1,0 +1,3 @@
+Search history uses two stacks for Back and Forward navigation.
+Going back pushes the current query onto the forward stack.
+Undo permanently removes the latest search without pushing it to forward history.

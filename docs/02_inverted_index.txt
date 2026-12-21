@@ -1,0 +1,3 @@
+An inverted index maps every word to a posting list of document IDs and frequencies.
+Hash tables provide average O(1) lookup for words in the index.
+When hash collisions happen, chaining stores colliding entries in the same bucket.

@@ -1,0 +1,3 @@
+Java programs run inside the Java Virtual Machine at runtime.
+Running a search engine in Java uses HashMap, ArrayList, PriorityQueue, and ArrayDeque.
+Java collections help developers write clean code with predictable performance.

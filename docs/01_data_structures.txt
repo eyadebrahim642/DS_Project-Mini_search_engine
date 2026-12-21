@@ -1,0 +1,3 @@
+Data structures organize data in memory for efficient access and updates.
+Choosing the right data structure makes a search engine fast and clean.
+Arrays, lists, maps, stacks, queues, trees, and heaps each solve specific problems.
