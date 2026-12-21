@@ -83,23 +83,25 @@ flowchart LR
 <!-- readme-gen:start:tree -->
 ```
 📦 MiniSearchEngine
-├── 📄 Main.java             # Entry point
-├── 📄 Document.java         # Document model
-├── 📄 DocumentStore.java    # Corpus loader
-├── 📄 Tokenizer.java        # Text tokenizer
-├── 📄 Posting.java          # Index posting entry
-├── 📄 InvertedIndex.java    # Inverted index
-├── 📄 Result.java           # Ranked result model
-├── 📄 SearchEngine.java     # Ranking engine
-├── 📄 QueryQueue.java       # Query FIFO queue
-├── 📄 SearchHistory.java    # History & undo stacks
-├── 📄 TrieNode.java         # Trie node
-├── 📄 Trie.java             # Prefix autocomplete
-├── 📄 Theme.java            # Retro Swing theme
-├── 📄 SearchGUI.java        # Main desktop GUI
-├── 📂 docs/                 # 10 sample .txt docs
-├── 📂 fonts/                # Optional .ttf fonts
-└── 📂 screenshots/          # App UI screenshots
+├── 📂 src/
+│   ├── 📄 Main.java          # Entry point
+│   ├── 📄 Document.java      # Document model
+│   ├── 📄 DocumentStore.java # Corpus loader
+│   ├── 📄 Tokenizer.java     # Text tokenizer
+│   ├── 📄 Posting.java       # Index posting entry
+│   ├── 📄 InvertedIndex.java # Inverted index
+│   ├── 📄 Result.java        # Ranked result model
+│   ├── 📄 SearchEngine.java  # Ranking engine
+│   ├── 📄 QueryQueue.java    # Query FIFO queue
+│   ├── 📄 SearchHistory.java # History & undo stacks
+│   ├── 📄 TrieNode.java      # Trie node
+│   ├── 📄 Trie.java          # Prefix autocomplete
+│   ├── 📄 Theme.java         # Retro Swing theme
+│   └── 📄 SearchGUI.java     # Main desktop GUI
+├── 📂 docs/                  # 10 sample .txt docs
+├── 📂 fonts/                 # Optional .ttf fonts
+├── 📂 screenshots/           # App UI screenshots
+└── 📄 .gitignore             # Ignores out/, *.class, history.txt
 ```
 <!-- readme-gen:end:tree -->
 
@@ -115,15 +117,15 @@ flowchart LR
 From the repository root:
 
 ```bash
-javac *.java
-java Main
+javac -d out src/*.java
+java -cp out Main
 ```
 
-> `Main.java` looks for `docs/` and `history.txt` in the current working directory (with a fallback to `MiniSearchEngine/docs` and `MiniSearchEngine/history.txt` if launched from the parent folder). `history.txt` is created/updated automatically when you close the app.
+> `src/Main.java` looks for `docs/` and `history.txt` in the current working directory (with a fallback to `MiniSearchEngine/docs` and `MiniSearchEngine/history.txt` if launched from the parent folder). `history.txt` is created/updated automatically when you close the app and is ignored by `.gitignore` along with `out/` and `*.class`.
 
 ### Optional Custom Fonts
 
-`Theme.java` automatically loads any `.ttf` files placed in `fonts/`:
+`src/Theme.java` automatically loads any `.ttf` files placed in `fonts/`:
 - Body font: `Share Tech Mono` (falls back to system `Monospaced`)
 - Heading/title font: `Orbitron` (falls back to system `SansSerif`)
 
