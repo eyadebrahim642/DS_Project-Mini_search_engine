@@ -47,11 +47,6 @@ import java.util.Deque;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * Retro terminal Swing GUI for the Mini Search Engine.
- * Integrates SearchEngine, DocumentStore, QueryQueue, SearchHistory, and Trie
- * through small adapter methods at the bottom of this class.
- */
 public class SearchGUI extends JFrame {
     private static final String CARD_LIST = "LIST";
     private static final String CARD_EMPTY = "EMPTY";
@@ -63,36 +58,30 @@ public class SearchGUI extends JFrame {
     private final Trie autocompleteTrie;
     private final String historyFilePath;
 
-    // Top search and navigation controls
     private final JTextField searchField = new JTextField();
     private final Theme.RetroButton searchButton = new Theme.RetroButton("SEARCH");
     private final Theme.RetroButton backButton = new Theme.RetroButton("BACK");
     private final Theme.RetroButton forwardButton = new Theme.RetroButton("FORWARD");
     private final Theme.RetroButton undoButton = new Theme.RetroButton("UNDO");
 
-    // Autocomplete popup under the search field
     private final JPopupMenu suggestionPopup = new JPopupMenu();
     private final DefaultListModel<String> suggestionModel = new DefaultListModel<>();
     private final JList<String> suggestionList = new JList<>(suggestionModel);
 
-    // Left ranked results list and empty-state card
     private final DefaultListModel<ResultRow> resultsModel = new DefaultListModel<>();
     private final JList<ResultRow> resultsList = new JList<>(resultsModel);
     private final CardLayout resultsCards = new CardLayout();
     private final JPanel resultsCardPanel = new JPanel(resultsCards);
     private final JLabel emptyResultsLabel = new JLabel("Enter a query above to search.", SwingConstants.CENTER);
 
-    // Right document viewer
     private final JLabel viewerTitleLabel = new JLabel("DOCUMENT VIEWER");
     private final JLabel matchCountLabel = new JLabel("0 matches");
     private final JTextPane viewerPane = new JTextPane();
 
-    // Bottom status bar
     private final JLabel docsCountLabel = new JLabel();
     private final JLabel resultsCountLabel = new JLabel("RESULTS: 0");
     private final JLabel statusActionLabel = new JLabel("ACTION: Ready");
 
-    // Sequential search queue state (accessed only on the Swing EDT)
     private final Deque<SearchTaskMeta> pendingTaskMeta = new ArrayDeque<>();
     private boolean workerRunning = false;
     private boolean suppressAutocomplete = false;
@@ -138,7 +127,6 @@ public class SearchGUI extends JFrame {
             }
         });
 
-        // Optional subtle non-interactive scanline overlay
         JComponent scanlineOverlay = new JComponent() {
             @Override
             public boolean contains(int x, int y) {
@@ -193,7 +181,6 @@ public class SearchGUI extends JFrame {
         titleLabel.setFont(Theme.TITLE_FONT);
         titleLabel.setForeground(Theme.ACCENT);
 
-        // Spacer balances the 3 left dots so the title sits visually centered
         JPanel rightSpacer = new JPanel();
         rightSpacer.setOpaque(false);
         rightSpacer.setPreferredSize(dotsPanel.getPreferredSize());
@@ -202,7 +189,6 @@ public class SearchGUI extends JFrame {
         titleBar.add(titleLabel, BorderLayout.CENTER);
         titleBar.add(rightSpacer, BorderLayout.EAST);
 
-        // Make the custom title bar draggable and double-click maximizable
         MouseAdapter dragHandler = new MouseAdapter() {
             private Point pressOffset;
 
@@ -739,7 +725,6 @@ public class SearchGUI extends JFrame {
         }
 
         if (!renderedText.isEmpty() && query != null && !query.isBlank()) {
-            // Scan the StyledDocument text directly so Windows \r\n line endings never shift highlight offsets.
             String lowerContent = renderedText.toLowerCase(Locale.ROOT);
             String[] words = query.trim().toLowerCase(Locale.ROOT).split("\\s+");
 
@@ -802,10 +787,6 @@ public class SearchGUI extends JFrame {
         dispose();
         System.exit(0);
     }
-
-    // -------------------------------------------------------------------------
-    // Integration Adapters (rename backend method calls in this single section)
-    // -------------------------------------------------------------------------
 
     private List<Result> runEngineSearch(String query) {
         return searchEngine.search(query);
@@ -874,10 +855,6 @@ public class SearchGUI extends JFrame {
     private List<String> getSuggestions(String prefix) {
         return autocompleteTrie.startsWith(prefix);
     }
-
-    // -------------------------------------------------------------------------
-    // Supporting value classes & custom renderers
-    // -------------------------------------------------------------------------
 
     private static final class SearchTaskMeta {
         final boolean pushToHistory;

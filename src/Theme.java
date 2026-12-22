@@ -30,12 +30,7 @@ import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
 
-/**
- * Centralized retro terminal theme: palette, bundled/system font loading,
- * focusable 2px/3px borders, flat hover buttons, and custom dark scrollbars.
- */
 public final class Theme {
-    // Core retro palette (no white and no default Swing gray anywhere)
     public static final Color BG = new Color(0x14, 0x11, 0x0a);
     public static final Color PANEL_BG = new Color(0x1d, 0x19, 0x10);
     public static final Color ROW_HOVER = new Color(0x2a, 0x23, 0x15);
@@ -44,12 +39,10 @@ public final class Theme {
     public static final Color ACCENT = new Color(0xff, 0x7a, 0x29);
     public static final Color GREEN = new Color(0x28, 0xc8, 0x40);
 
-    // Custom title-bar control dots
     public static final Color DOT_RED = new Color(0xff, 0x5f, 0x57);
     public static final Color DOT_YELLOW = new Color(0xfe, 0xbc, 0x2e);
     public static final Color DOT_GREEN = GREEN;
 
-    // Loaded or fallback fonts
     public static final Font TITLE_FONT;
     public static final Font HEADING_FONT;
     public static final Font BODY_FONT;
@@ -73,9 +66,6 @@ public final class Theme {
     private Theme() {
     }
 
-    /**
-     * Loads any .ttf files from ./fonts (or MiniSearchEngine/fonts) if present.
-     */
     private static void loadBundledFonts() {
         File fontsDir = new File("fonts");
         if (!fontsDir.isDirectory()) {
@@ -94,7 +84,6 @@ public final class Theme {
                 Font loaded = Font.createFont(Font.TRUETYPE_FONT, fontFile);
                 ge.registerFont(loaded);
             } catch (FontFormatException | IOException ignored) {
-                // Fall back to installed or logical fonts if a font file cannot be read.
             }
         }
     }
@@ -123,9 +112,6 @@ public final class Theme {
         );
     }
 
-    /**
-     * Highlights a component's 2px border in orange when the focusTarget gains focus.
-     */
     public static void bindFocusBorder(JComponent focusTarget, JComponent borderedComponent, int padX, int padY) {
         borderedComponent.setBorder(panelBorder(false, padX, padY));
         focusTarget.addFocusListener(new FocusAdapter() {
@@ -175,10 +161,6 @@ public final class Theme {
         }
     }
 
-    /**
-     * Flat retro button: yellow 2px border, orange fill on hover/press,
-     * dimmed palette when disabled, and visible orange focus ring.
-     */
     public static class RetroButton extends JButton {
         private boolean hovered = false;
         private boolean pressed = false;
@@ -254,7 +236,6 @@ public final class Theme {
             g2.setStroke(new BasicStroke(2f));
             g2.drawRect(1, 1, w - 3, h - 3);
 
-            // Inner focus ring when focused via keyboard
             if (enabled && isFocusOwner()) {
                 g2.setColor(activeFill ? BG : ACCENT);
                 g2.setStroke(new BasicStroke(1f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER,
@@ -272,9 +253,6 @@ public final class Theme {
         }
     }
 
-    /**
-     * Custom dark scrollbar UI with zero default Swing gray.
-     */
     private static class RetroScrollBarUI extends BasicScrollBarUI {
         @Override
         protected void configureScrollBarColors() {
